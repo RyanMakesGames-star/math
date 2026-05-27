@@ -1,0 +1,52 @@
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#001133,#000);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:10px;
+    font-size:40px;
+}
+
+#gameInfo{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+canvas{
+    background:#111;
+    border:4px solid white;
+    margin:auto;
+    display:block;
+}
+
+#message{
+    font-size:24px;
+    margin-top:10px;
+    height:30px;
+}
+
+button{
+    padding:12px 24px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#00ccff;
+    color:black;
+    margin-top:10px;
+    font-weight:bold;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#00ffff;
+}
