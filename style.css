@@ -7,6 +7,7 @@ body{
     min-height:100vh;
     padding:10px;
     box-sizing:border-box;
+    overflow:auto;
 }
 
 h1{
@@ -27,6 +28,7 @@ h1{
     background:rgba(255,255,255,0.1);
     padding:10px 16px;
     border-radius:12px;
+    border:2px solid rgba(255,255,255,0.2);
 }
 
 canvas{
@@ -44,6 +46,7 @@ canvas{
     font-size:clamp(18px,4vw,28px);
     margin-top:15px;
     min-height:40px;
+    padding:0 10px;
 }
 
 .buttons{
@@ -85,6 +88,10 @@ button:active{
 
 @media (max-width:600px){
 
+    body{
+        padding:6px;
+    }
+
     canvas{
         border-width:2px;
     }
@@ -95,5 +102,9 @@ button:active{
 
     #gameInfo div{
         padding:8px 12px;
+    }
+
+    button{
+        width:95vw;
     }
 }
