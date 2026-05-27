@@ -4,7 +4,6 @@ body{
     background:linear-gradient(to bottom,#001133,#000);
     color:white;
     text-align:center;
-    overflow:hidden;
     min-height:100vh;
     padding:10px;
     box-sizing:border-box;
@@ -37,15 +36,22 @@ canvas{
     margin:auto;
     width:min(95vw,600px);
     height:min(95vw,600px);
+    border-radius:12px;
     touch-action:none;
-    border-radius:10px;
 }
 
 #message{
     font-size:clamp(18px,4vw,28px);
     margin-top:15px;
     min-height:40px;
-    padding:0 10px;
+}
+
+.buttons{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
 }
 
 button{
@@ -56,26 +62,28 @@ button{
     cursor:pointer;
     background:#00ccff;
     color:black;
-    margin-top:15px;
     font-weight:bold;
     transition:0.2s;
-    width:min(300px,90vw);
+    width:min(250px,90vw);
 }
 
 button:hover{
     transform:scale(1.05);
-    background:#00ffff;
 }
 
 button:active{
     transform:scale(0.98);
 }
 
-@media (max-width:600px){
+.fullscreenBtn{
+    background:#00ff88;
+}
 
-    body{
-        overflow:auto;
-    }
+.fullscreenBtn:hover{
+    background:#44ff99;
+}
+
+@media (max-width:600px){
 
     canvas{
         border-width:2px;
