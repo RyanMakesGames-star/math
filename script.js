@@ -13,46 +13,57 @@ let level = 1;
 let targetX = 0;
 let targetY = 0;
 
-const cellSize = 50;
+const gridSize = 12;
+const canvasSize = 600;
+const cellSize = canvasSize / gridSize;
 
 function drawGrid(){
+
     ctx.clearRect(0,0,canvas.width,canvas.height);
 
     ctx.strokeStyle = "#444";
+    ctx.lineWidth = 1;
 
-    for(let i=0;i<=12;i++){
+    for(let i=0;i<=gridSize;i++){
 
         ctx.beginPath();
         ctx.moveTo(i*cellSize,0);
-        ctx.lineTo(i*cellSize,600);
+        ctx.lineTo(i*cellSize,canvasSize);
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(0,i*cellSize);
-        ctx.lineTo(600,i*cellSize);
+        ctx.lineTo(canvasSize,i*cellSize);
         ctx.stroke();
     }
 
     ctx.fillStyle = "white";
     ctx.font = "16px Arial";
 
-    for(let i=0;i<12;i++){
+    for(let i=0;i<gridSize;i++){
+
         ctx.fillText(i, i*cellSize+20, 20);
         ctx.fillText(i, 5, i*cellSize+30);
     }
 }
 
 function drawAlien(x,y){
+
     ctx.font = "35px Arial";
-    ctx.fillText("👾", x*cellSize+8, y*cellSize+38);
+
+    ctx.fillText(
+        "👾",
+        x*cellSize+8,
+        y*cellSize+38
+    );
 }
 
 function newRound(){
 
     drawGrid();
 
-    targetX = Math.floor(Math.random()*12);
-    targetY = Math.floor(Math.random()*12);
+    targetX = Math.floor(Math.random()*gridSize);
+    targetY = Math.floor(Math.random()*gridSize);
 
     drawAlien(targetX,targetY);
 
@@ -68,7 +79,7 @@ function newRound(){
 function askQuestion(){
 
     let answer = prompt(
-        "Enter the alien coordinates as x,y"
+        "Enter alien coordinates as x,y"
     );
 
     if(answer === null){
@@ -78,6 +89,7 @@ function askQuestion(){
     let parts = answer.split(",");
 
     if(parts.length !== 2){
+
         wrongAnswer();
         return;
     }
@@ -88,11 +100,13 @@ function askQuestion(){
     if(x === targetX && y === targetY){
 
         score += 10;
+
         message.innerHTML = "✅ Correct!";
 
     }else{
 
         lives--;
+
         message.innerHTML =
         `❌ Wrong! Alien was at (${targetX}, ${targetY})`;
     }
@@ -100,17 +114,21 @@ function askQuestion(){
     updateUI();
 
     if(lives <= 0){
+
         gameOver();
         return;
     }
 
     if(score % 50 === 0 && score !== 0){
+
         level++;
     }
 
     setTimeout(()=>{
+
         message.innerHTML = "";
         newRound();
+
     },1500);
 }
 
@@ -129,8 +147,10 @@ function wrongAnswer(){
         message.innerHTML = "❌ Invalid answer!";
 
         setTimeout(()=>{
+
             message.innerHTML = "";
             newRound();
+
         },1500);
     }
 }
@@ -159,6 +179,21 @@ function startGame(){
     message.innerHTML = "";
 
     newRound();
+}
+
+function toggleFullscreen(){
+
+    if(!document.fullscreenElement){
+
+        document.documentElement.requestFullscreen();
+
+    }else{
+
+        if(document.exitFullscreen){
+
+            document.exitFullscreen();
+        }
+    }
 }
 
 drawGrid();
